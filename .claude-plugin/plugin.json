@@ -1,0 +1,9 @@
+{
+  "name": "skill-evals",
+  "description": "Persist a skill's tempting scenario as a regression eval, and gate a refined skill on having eval cases or an explicit exemption.",
+  "version": "0.1.0",
+  "author": { "name": "Tëma Bolshakov", "email": "either.free@gmail.com" },
+  "license": "MIT",
+  "homepage": "https://github.com/<you>/skill-evals",
+  "keywords": ["skills", "evals", "regression", "hooks", "llm-judge"]
+}

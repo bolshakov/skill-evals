@@ -1,0 +1,16 @@
+{
+  "description": "skill-evals - block Stop when a refined skill's evals are stale or missing",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/tools/skill-evals/bin/stale-evals-hook.sh\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "skill-evals",
+  "owner": { "name": "Tëma Bolshakov", "email": "either.free@gmail.com" },
+  "plugins": [
+    {
+      "name": "skill-evals",
+      "description": "Regression evals for prose skills, plus a Stop hook that forces the case-vs-exempt decision when a skill is refined.",
+      "author": { "name": "Tëma Bolshakov", "email": "either.free@gmail.com" },
+      "category": "development",
+      "source": "./",
+      "homepage": "https://github.com/<you>/skill-evals"
+    }
+  ]
+}
