@@ -19,6 +19,7 @@ A case lives at skills/<skill>/evals/<name>.md and looks like:
 from __future__ import annotations
 
 import os
+import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -35,11 +36,28 @@ class Case:
     samples: int | None = None
 
 
+def project_root() -> Path:
+    env = os.environ.get("CLAUDE_PROJECT_DIR")
+    if env:
+        return Path(env)
+    out = subprocess.run(
+        ["git", "rev-parse", "--show-toplevel"],
+        capture_output=True, text=True,
+    )
+    if out.returncode == 0 and out.stdout.strip():
+        return Path(out.stdout.strip())
+    return Path.cwd()
+
+
 def skills_dir() -> Path:
     env = os.environ.get("CLAUDE_SKILLS_DIR")
     if env:
         return Path(env)
-    return Path(__file__).resolve().parents[3] / "skills"
+    root = project_root()
+    dotclaude = root / ".claude" / "skills"
+    if dotclaude.is_dir():
+        return dotclaude
+    return root / "skills"
 
 
 def _split_frontmatter(text: str) -> tuple[dict[str, str], str]:
