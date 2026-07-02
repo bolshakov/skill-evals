@@ -54,11 +54,16 @@ case is red or errored.
 This costs real model calls (~2 per sample per case), so it is a **pre-commit / pre-release**
 check, not a per-commit hook.
 
+When installed as a plugin, the binary lives at
+`${CLAUDE_PLUGIN_ROOT}/tools/skill-evals/bin/skill-evals`. The skills directory is
+auto-detected - `.claude/skills/` under the project root if it exists, else `skills/` at the
+git root - and can be overridden with `CLAUDE_SKILLS_DIR`.
+
 ## How it gates
 
 The runner stamps `.last-run.json` with the sha256 of the `SKILL.md` it ran against. When a
-`SKILL.md` changes, the `bin/stale-evals-hook.sh` Stop hook (wired in `settings.json`) requires
-one of:
+`SKILL.md` changes, the `bin/stale-evals-hook.sh` Stop hook (registered by this plugin's
+`hooks/hooks.json` via `${CLAUDE_PLUGIN_ROOT}`) requires one of:
 
 - **eval cases, re-run** - `evals/*.md` exist and `.last-run.json`'s recorded hash matches the
   current `SKILL.md` (you ran the suite after editing). A mismatch blocks the commit.

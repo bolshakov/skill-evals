@@ -16,6 +16,9 @@ Drop it and its rubric into `skills/<skill>/evals/<case>.md` and run
 `tools/skill-evals/bin/skill-evals <skill>`; it re-checks every case against the skill's current
 hash, not just the new one. Case format and run mechanics: `tools/skill-evals/README.md`.
 
+Installed as a plugin, the binary is `${CLAUDE_PLUGIN_ROOT}/tools/skill-evals/bin/skill-evals`;
+the `tools/skill-evals/...` form above is for dogfooding from this repo's own root.
+
 ## The hook blocked - which case are you in
 
 - **The skill already has `evals/*.md` cases.** Your edit just made them stale - the hook compares
