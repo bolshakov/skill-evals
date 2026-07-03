@@ -19,6 +19,13 @@ dropped pass rate instead of slipping through unnoticed. A Stop hook makes the h
 edit a `SKILL.md` and neither its cases were re-run nor the skill was explicitly exempted, it
 blocks you from ending the turn until you make that call.
 
+The same mechanism doubles as a model-migration check. A new model release can shift how it reads
+your existing prose even when you haven't touched it - a rule that was unambiguous to one model can
+be read more loosely by another. Point the suite at the new model
+(`skill-evals <skill> --model <new-model>`) and re-run your accumulated cases before you switch;
+a dropped pass rate tells you which skills need rewording for the new model, instead of finding out
+from a live failure.
+
 ## What it installs
 
 - The `skill-evals` skill (`skills/skill-evals/`) - teaches an agent when to persist a scenario as
