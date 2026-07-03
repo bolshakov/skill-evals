@@ -19,6 +19,12 @@ dropped pass rate instead of slipping through unnoticed. A Stop hook makes the h
 edit a `SKILL.md` and neither its cases were re-run nor the skill was explicitly exempted, it
 blocks you from ending the turn until you make that call.
 
+In practice you don't run any of this by hand. The plugin installs a `skill-evals` skill alongside
+the hook, so when Claude is the one refining your `SKILL.md`, it already knows the drill: persist
+the scenario it was just working from as a case, or write a one-line exemption if the skill doesn't
+fit a single-scenario eval - then run the suite before ending the turn. The manual commands below
+are for when you're refining a skill by hand, or want to run the suite yourself.
+
 The same mechanism doubles as a model-migration check. A new model release can shift how it reads
 your existing prose even when you haven't touched it - a rule that was unambiguous to one model can
 be read more loosely by another. Point the suite at the new model
