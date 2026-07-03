@@ -4,6 +4,6 @@
   "version": "0.1.0",
   "author": { "name": "Tëma Bolshakov", "email": "either.free@gmail.com" },
   "license": "MIT",
-  "homepage": "https://github.com/<you>/skill-evals",
+  "homepage": "https://github.com/bolshakov/skill-evals",
   "keywords": ["skills", "evals", "regression", "hooks", "llm-judge"]
 }
