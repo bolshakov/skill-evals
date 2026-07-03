@@ -1,11 +1,23 @@
 # skill-evals
 
-A Claude Code plugin: regression evals for prose skills, plus a Stop hook that forces the
-case-vs-exempt decision when a skill is refined.
+A Claude Code plugin that catches regressions in your prose skills - the `SKILL.md` files that
+teach an agent how to do something.
 
-Refining a skill for a new case can silently degrade an older one - the prose reads fine, but
-behavior shifts. This persists each tempting scenario as a fixture and re-checks all of them, so a
-regression shows up instead of slipping through.
+## The problem
+
+Skills are prompts, and prompts drift. You write a `SKILL.md`, it handles the scenario in front of
+you well, and you move on. Weeks later you tweak the wording to fix a different case - maybe
+soften a rule, maybe add an exception - and the prose still reads fine. But an LLM's behavior on
+the *original* scenario can quietly shift underneath you. Nothing crashes, no test fails, because
+there was no test: skills aren't code, so nothing was checking that old behavior still held.
+
+This plugin treats skills like code that needs regression coverage. Every time you're tempted by a
+scenario while refining a skill, you persist it as an eval case instead of throwing it away. A
+small CLI then replays every case for a skill against the current prose, using an LLM to run the
+scenario and another LLM to judge the result against a rubric - so a regression shows up as a
+dropped pass rate instead of slipping through unnoticed. A Stop hook makes the habit stick: if you
+edit a `SKILL.md` and neither its cases were re-run nor the skill was explicitly exempted, it
+blocks you from ending the turn until you make that call.
 
 ## What it installs
 
@@ -24,7 +36,7 @@ tools that provide `git`), so if `git` works, `python3` and its stdlib are alrea
 ## Install
 
 ```
-/plugin marketplace add https://github.com/<you>/skill-evals
+/plugin marketplace add https://github.com/bolshakov/skill-evals
 /plugin install skill-evals
 ```
 
